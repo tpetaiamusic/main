@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Header Video Test</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap');
+
+    /* Reset & container */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+    }
+
+    /* Header full-width with video background */
+    header {
+      width: 100%;
+      height: 250px; /* adjust height as needed */
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+      border: 1px solid #001F54;   /* inner border */
+      outline: 5px solid #001F54;  /* outer border */
+      margin: 10px 0;
+      overflow: hidden;
+      background-color: #000; /* fallback color */
+    }
+
+    /* Header text */
+    header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 48px;
+      font-weight: bold;
+      color: white;
+      z-index: 2;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* YouTube iframe background */
+    header iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      height: 120%;
+      transform: translate(-50%, -50%);
+      pointer-events: none; /* allow clicks to pass through */
+      z-index: 1;
+    }
+
+    /* Mobile header fix */
+    @media (max-width: 768px) {
+      header {
+        height: 180px;
+        padding: 10px;
+      }
+
+      header h1 {
+        font-size: 32px;
+      }
+
+      header iframe {
+        width: 150%;
+        height: 150%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Tuaimanu Petaia</h1>
+    <!-- YouTube background video -->
+   <iframe 
+  src="https://www.youtube.com/embed/xCN07hXW-Wg?autoplay=1&mute=1&controls=0&loop=1&playlist=xCN07hXW-Wg"
+  frameborder="0"
+  allow="autoplay; fullscreen"
+  allowfullscreen
+></iframe>
+
+  </header>
+
+</body>
+</html>

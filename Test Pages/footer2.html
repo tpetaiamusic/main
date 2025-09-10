@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Footer Test - Icons Above Faded Background</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background-color: #f5f5f5; }
+
+    .footercontainer {
+      position: relative;
+      height: 200px;
+      background: url("https://tpetaiamusic.neocities.org/icons/Copilot_20250907_160815.png") no-repeat left center;
+      background-size: contain;
+      border: 3px solid black;
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+      font-family: 'Cinzel', serif;
+    }
+
+    /* semi-transparent overlay fades the background */
+    .footercontainer::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4); /* adjust darkness */
+      z-index: 0; /* behind content */
+    }
+
+    .footer-content {
+      position: relative;
+      z-index: 1; /* above overlay */
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: center;
+      margin-left: 175px; /* offset content */
+      color: white; /* text color above overlay */
+    }
+
+    .footer-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .footer-icons img {
+      width: 24px;
+      transition: opacity 0.3s;
+    }
+
+    .footer-icons a:hover img { opacity: 0.7; }
+
+    .footer-text {
+      font-size: 14px;
+      margin: 2px 0;
+    }
+  </style>
+</head>
+<body>
+  <footer>
+    <div class="footercontainer">
+      <div class="footer-content">
+        <div class="footer-icons">
+          <a href="https://www.youtube.com/@TPetaiaMusic" target="_blank" aria-label="YouTube">
+            <img src="https://tpetaiamusic.neocities.org/icons/yt_icon_white_digital.png" alt="YouTube">
+          </a>
+          <a href="https://www.instagram.com/samoa_these_hands/?next=%2F" target="_blank" aria-label="Instagram">
+            <img src="https://tpetaiamusic.neocities.org/icons/Instagram_Glyph_White.png" alt="Instagram">
+          </a>
+          <a href="http://www.facebook.com" target="_blank" aria-label="Facebook">
+            <img src="https://tpetaiamusic.neocities.org/icons/Facebook_Logo_Secondary.png" alt="Facebook">
+          </a>
+          <a href="http://www.chatgpt.com" target="_blank" aria-label="ChatGPT">
+            <img src="https://tpetaiamusic.neocities.org/icons/OpenAI-white-monoblossom.png" alt="ChatGPT">
+          </a>
+        </div>
+        <span class="footer-text">E: mpetaia90@outlook.com | P: 650-999-9999</span>
+        <span class="footer-text">© Tuaimanu B. Petaia, 2025</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

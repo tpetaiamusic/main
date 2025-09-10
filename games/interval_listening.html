@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interval Ear Training</title>
+<style>
+  body { font-family: sans-serif; text-align: center; }
+  .intervals { margin-top: 20px; }
+  button { margin: 5px; padding: 10px 20px; font-size: 16px; }
+  #score { margin-top: 15px; font-size: 18px; font-weight: bold; }
+  #gameScreen, #endScreen { display: none; }
+  .slider-container { margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen">
+  <h1>Interval Ear Training</h1>
+
+  <!-- Song selection dropdown -->
+  <div class="intervals">
+    <h3>Select the most recent song you've learned:</h3>
+    <select id="songSelect">
+      <option value="jingle">This Is Not Jingle Bells</option>
+      <option value="mixed">A Mixed Up Song</option>
+      <option value="lightly">Lightly Row</option>
+      <option value="boxcar">Box Car Rumble</option>
+      <option value="birch">Land of the Silver Birch</option>
+      <option value="custom">Custom (choose intervals)</option>
+    </select>
+  </div>
+
+  <!-- Custom intervals, initially hidden -->
+  <div id="customIntervals" class="intervals" style="display: none;">
+    <h3>Choose Intervals:</h3>
+    <label><input type="checkbox" value="2nd" checked> 2nd</label>
+    <label><input type="checkbox" value="3rd" checked> 3rd</label>
+    <label><input type="checkbox" value="4th" checked> 4th</label>
+    <label><input type="checkbox" value="5th" checked> 5th</label>
+    <label><input type="checkbox" value="6th" checked> 6th</label>
+    <label><input type="checkbox" value="7th" checked> 7th</label>
+    <label><input type="checkbox" value="Octave" checked> Octave</label>
+  </div>
+
+  <div style="margin-top:15px;">
+    <label>Number of Questions: <input type="number" id="numQuestions" value="10" min="1"></label>
+  </div>
+
+  <button id="startBtn">Start Game</button>
+  <p>
+  <b>Important:</b> If using a mobile device, ensure that it is turned off of silent, or you will not hear any sounds.
+  </p>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="gameScreen">
+  <p id="status">Listen and choose!</p>
+  <div id="answers" class="intervals"></div>
+  <div class="slider-container">
+    <label>Volume: <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5"></label>
+  </div>
+  <div class="slider-container">
+    <label>Delay: <input type="range" id="delaySlider" min="0.2" max="2" step="0.1" value="0.6"></label>
+  </div>
+  <button id="repeatBtn">Repeat Interval</button>
+  <button id="endGameBtn">End Game</button>
+  <div id="score">Score: 0/0 (0%)</div>
+</div>
+
+<!-- END SCREEN -->
+<div id="endScreen">
+  <h2>Game Over!</h2>
+  <p id="finalScore"></p>
+  <button id="restartBtn">Play Again</button>
+</div>
+
+<script>
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+const ctx = new AudioContext();
+
+let currentInterval = null;
+let startNote = null;
+let correctCount = 0;
+let attempts = 0;
+let repeatCount = 0;
+let totalQuestions = 10;
+let questionsAsked = 0;
+const MAX_REPEATS = 2;
+
+let volume = 0.5;
+let delayFactor = 0.6;
+let activeOscillators = [];
+
+/* === INTERVAL CLASSES === */
+const intervalMap = {
+  "2nd": [1, 2],     // m2, M2
+  "3rd": [3, 4],     // m3, M3
+  "4th": [5],        // P4
+  "5th": [7],        // P5
+  "6th": [8, 9],     // m6, M6
+  "7th": [10, 11],   // m7, M7
+  "Octave": [12]     // P8
+};
+
+/* === SONG PRESETS === */
+const songPresets = {
+  jingle: ["2nd", "3rd"],
+  mixed: ["2nd", "3rd", "4th"],
+  lightly: ["2nd", "3rd", "4th", "5th"],
+  boxcar: ["2nd", "3rd", "4th", "5th", "6th"],
+  birch: ["2nd", "3rd", "4th", "5th", "6th", "7th"]
+};
+
+/* === SOUND GENERATION === */
+function playTone(freq, duration, delay=0) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.value = freq;
+  gain.gain.value = volume;
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(ctx.currentTime + delay);
+  osc.stop(ctx.currentTime + delay + duration);
+
+  activeOscillators.push(osc);
+  setTimeout(() => {
+    activeOscillators = activeOscillators.filter(o => o !== osc);
+  }, (delay + duration) * 1000);
+}
+
+function midiToFreq(m) {
+  return 440 * Math.pow(2, (m - 69) / 12);
+}
+
+function playCurrentInterval() {
+  playTone(midiToFreq(startNote), delayFactor, 0);
+  playTone(midiToFreq(startNote + currentInterval), delayFactor, delayFactor + delayFactor);
+  playTone(midiToFreq(startNote), delayFactor, 2 * delayFactor + 2 * delayFactor);
+  playTone(midiToFreq(startNote + currentInterval), delayFactor, 2 * delayFactor + 2 * delayFactor);
+}
+
+function startRound() {
+  if (questionsAsked >= totalQuestions) {
+    endGame();
+    return;
+  }
+
+  const enabled = Array.from(document.querySelectorAll('#customIntervals input[type=checkbox]:checked'))
+                       .map(c => c.value);
+  if (enabled.length === 0) {
+    alert("Select at least one interval!");
+    return;
+  }
+
+  startNote = 48 + Math.floor(Math.random() * 25);
+  const rand = enabled[Math.floor(Math.random() * enabled.length)];
+  const possible = intervalMap[rand];
+  currentInterval = possible[Math.floor(Math.random() * possible.length)];
+
+  repeatCount = 0;
+  document.getElementById("repeatBtn").disabled = false;
+
+  playCurrentInterval();
+
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+  enabled.forEach(val => {
+    const btn = document.createElement("button");
+    btn.textContent = val;
+    btn.onclick = () => checkAnswer(val);
+    answersDiv.appendChild(btn);
+  });
+
+  document.getElementById("status").textContent = "Listen and choose!";
+  questionsAsked++;
+}
+
+function checkAnswer(val) {
+  attempts++;
+  const possible = intervalMap[val];
+  if (possible.includes(currentInterval)) {
+    correctCount++;
+    document.getElementById("status").textContent = "✅ Correct!";
+  } else {
+    const correctName = Object.keys(intervalMap).find(k => intervalMap[k].includes(currentInterval));
+    document.getElementById("status").textContent = "❌ Wrong. It was " + correctName;
+  }
+  updateScore();
+  setTimeout(startRound, 1500);
+}
+
+function updateScore() {
+  const percent = attempts > 0 ? ((correctCount / attempts) * 100).toFixed(1) : 0;
+  document.getElementById("score").textContent = 
+    `Score: ${correctCount}/${attempts} (${percent}%)`;
+}
+
+function endGame() {
+  activeOscillators.forEach(osc => { try { osc.stop(); } catch(e) {} });
+  activeOscillators = [];
+
+  document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("endScreen").style.display = "block";
+  document.getElementById("finalScore").textContent = 
+    `Final Score: ${correctCount}/${attempts} (${attempts>0?((correctCount/attempts)*100).toFixed(1):0}%)`;
+}
+
+// --- Button events ---
+document.getElementById("startBtn").onclick = () => {
+  ctx.resume();
+  totalQuestions = parseInt(document.getElementById("numQuestions").value) || 10;
+  questionsAsked = 0;
+  correctCount = 0;
+  attempts = 0;
+  updateScore();
+
+  // --- Handle song presets ---
+  const selectedSong = document.getElementById("songSelect").value;
+  const checkboxes = document.querySelectorAll('#customIntervals input[type=checkbox]');
+  if (selectedSong !== "custom") {
+    document.getElementById("customIntervals").style.display = "none";
+    checkboxes.forEach(c => c.checked = false);
+    if (songPresets[selectedSong]) {
+      songPresets[selectedSong].forEach(interval => {
+        const box = document.querySelector(`#customIntervals input[value="${interval}"]`);
+        if (box) box.checked = true;
+      });
+    }
+  } else {
+    document.getElementById("customIntervals").style.display = "block";
+  }
+
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("endScreen").style.display = "none";
+  document.getElementById("gameScreen").style.display = "block";
+
+  startRound();
+};
+
+// Toggle custom intervals visibility when dropdown changes
+document.getElementById("songSelect").addEventListener("change", function() {
+  const customDiv = document.getElementById("customIntervals");
+  if (this.value === "custom") {
+    customDiv.style.display = "block";
+  } else {
+    customDiv.style.display = "none";
+  }
+});
+
+document.getElementById("repeatBtn").onclick = () => {
+  if (repeatCount < MAX_REPEATS) {
+    repeatCount++;
+    playCurrentInterval();
+  }
+  if (repeatCount >= MAX_REPEATS) document.getElementById("repeatBtn").disabled = true;
+};
+
+document.getElementById("endGameBtn").onclick = () => {
+  activeOscillators.forEach(osc => { try { osc.stop(); } catch(e) {} });
+  activeOscillators = [];
+
+  correctCount = 0;
+  attempts = 0;
+  questionsAsked = 0;
+  repeatCount = 0;
+  updateScore();
+
+  document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("endScreen").style.display = "none";
+  document.getElementById("startScreen").style.display = "block";
+  document.getElementById("status").textContent = "Press Start to Begin";
+};
+
+document.getElementById("volumeSlider").oninput = (e) => {
+  volume = parseFloat(e.target.value);
+};
+
+document.getElementById("delaySlider").oninput = (e) => {
+  delayFactor = parseFloat(e.target.value);
+};
+
+document.getElementById("restartBtn").onclick = () => {
+  document.getElementById("endScreen").style.display = "none";
+  document.getElementById("startScreen").style.display = "block";
+};
+</script>
+</body>
+</html>

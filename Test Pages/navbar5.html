@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar – Crimson Velvet</title>
+  <style>
+    body { margin: 0; font-family: "Cinzel", serif; background: #f9f6f2; }
+
+    header h1 {
+      text-align: center;
+      font-size: 48px;
+      font-weight: bold;
+      margin: 20px 0 10px;
+      color: #3b0a0a;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    nav {
+      background: linear-gradient(135deg, #7a0f0f, #400000);
+      border-top: 8px groove gold;
+      border-bottom: 8px groove gold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      position: relative;
+      z-index: 10;
+      box-shadow: inset 0 0 30px rgba(255,215,0,0.2), 0 6px 20px rgba(0,0,0,0.5);
+    }
+
+    nav .nav-links {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav .nav-links li {
+      margin: 0 1rem;
+    }
+
+    nav .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #fbe8b0;
+      padding: 10px 18px;
+      border-radius: 25px;
+      background: rgba(255,215,0,0.1);
+      border: 2px solid rgba(255,215,0,0.6);
+      box-shadow: inset 0 0 6px rgba(255,215,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    nav .nav-links a:hover {
+      background: gold;
+      color: #400000;
+      text-shadow: 0 0 6px #fff2cc;
+      box-shadow: 0 0 12px gold, inset 0 0 6px #fff2cc;
+    }
+
+    nav .nav-toggle {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: gold;
+      background: #7a0f0f;
+      border: 3px solid gold;
+      border-radius: 6px;
+      padding: 0.4rem 0.6rem;
+    }
+
+    @media screen and (max-width: 768px) {
+      nav { justify-content: space-between; }
+      nav .nav-toggle { display: block; }
+      nav .nav-links {
+        flex-direction: column;
+        display: none;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #400000;
+        border-top: 6px groove gold;
+      }
+      nav .nav-links.active { display: flex; }
+      nav .nav-links li { margin: 1rem 0; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tuaimanu B. Petaia</h1>
+  </header>
+
+  <nav>
+    <button class="nav-toggle" id="nav-toggle">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Lessons</a></li>
+      <li><a href="#">Accompaniment</a></li>
+      <li><a href="#">Compositions</a></li>
+      <li><a href="#">Recordings</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+  </nav>
+
+  <script>
+    const toggle = document.getElementById("nav-toggle");
+    const links = document.getElementById("nav-links");
+    toggle.addEventListener("click", () => links.classList.toggle("active"));
+  </script>
+</body>
+</html>

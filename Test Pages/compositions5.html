@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compositions - Playlist Player</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f0f5;
+    color: #001F54;
+    display: flex;
+    justify-content: center;
+    padding: 40px 10px;
+  }
+
+  .player-container {
+    max-width: 600px;
+    width: 100%;
+    background: #fff;
+    border: 2px solid #001F54;
+    padding: 20px;
+    box-shadow: 3px 3px 12px rgba(0,0,0,0.15);
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .controls button {
+    font-size: 22px;
+    padding: 10px 15px;
+    cursor: pointer;
+    background: #001F54;
+    color: white;
+    border: none;
+  }
+
+  .progress {
+    height: 6px;
+    background: #ddd;
+    margin: 10px 0;
+    cursor: pointer;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0;
+    background: #001F54;
+  }
+
+  .playlist {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0;
+  }
+  .playlist li {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+  }
+  .playlist li.active {
+    background: #001F54;
+    color: white;
+  }
+</style>
+</head>
+<body>
+<div class="player-container">
+  <div class="controls">
+    <button id="prev">⏮</button>
+    <button id="play">▶</button>
+    <button id="next">⏭</button>
+  </div>
+  <div class="progress"><div class="progress-bar"></div></div>
+  <ul class="playlist">
+    <li data-src="compositions/track1.mp3">Track 1 – Allegro in C</li>
+    <li data-src="compositions/track2.mp3">Track 2 – Nocturne in G</li>
+    <li data-src="compositions/track3.mp3">Track 3 – Fugue in D</li>
+  </ul>
+  <audio id="audio" preload="metadata"></audio>
+</div>
+
+<script>
+  const audio = document.getElementById("audio");
+  const playBtn = document.getElementById("play");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const progress = document.querySelector(".progress");
+  const progressBar = document.querySelector(".progress-bar");
+  const playlist = document.querySelectorAll(".playlist li");
+
+  let currentTrack = 0;
+
+  function loadTrack(index) {
+    playlist.forEach(li => li.classList.remove("active"));
+    playlist[index].classList.add("active");
+    audio.src = playlist[index].dataset.src;
+    audio.play();
+    playBtn.textContent = "❚❚";
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play();
+      playBtn.textContent = "❚❚";
+    } else {
+      audio.pause();
+      playBtn.textContent = "▶";
+    }
+  });
+
+  prevBtn.addEventListener("click", () => {
+    currentTrack = (currentTrack - 1 + playlist.length) % playlist.length;
+    loadTrack(currentTrack);
+  });
+
+  nextBtn.addEventListener("click", () => {
+    currentTrack = (currentTrack + 1) % playlist.length;
+    loadTrack(currentTrack);
+  });
+
+  audio.addEventListener("ended", () => {
+    nextBtn.click();
+  });
+
+  audio.addEventListener("timeupdate", () => {
+    progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+  });
+
+  progress.addEventListener("click", e => {
+    const rect = progress.getBoundingClientRect();
+    audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+  });
+
+  playlist.forEach((li, index) => {
+    li.addEventListener("click", () => {
+      currentTrack = index;
+      loadTrack(currentTrack);
+    });
+  });
+</script>
+</body>
+</html>

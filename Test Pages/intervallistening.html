@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interval Ear Training</title>
+<style>
+  body { font-family: sans-serif; text-align: center; }
+  .intervals { margin-top: 20px; }
+  button { margin: 5px; padding: 10px 20px; font-size: 16px; }
+  #score { margin-top: 15px; font-size: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Interval Ear Training</h1>
+<p id="status">Press Start to Begin</p>
+
+<button id="startBtn">Start Game</button>
+<button id="repeatBtn">Repeat Interval</button>
+<button id="resetBtn">Reset Score</button>
+
+<div class="intervals">
+  <h3>Choose Intervals:</h3>
+  <label><input type="checkbox" value="2nd" checked> 2nd</label>
+  <label><input type="checkbox" value="3rd" checked> 3rd</label>
+  <label><input type="checkbox" value="4th" checked> 4th</label>
+  <label><input type="checkbox" value="5th" checked> 5th</label>
+  <label><input type="checkbox" value="6th" checked> 6th</label>
+  <label><input type="checkbox" value="7th" checked> 7th</label>
+  <label><input type="checkbox" value="Octave" checked> Octave</label>
+</div>
+
+<div id="answers" class="intervals"></div>
+<div id="score">Score: 0/0 (0%)</div>
+
+<script>
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+const ctx = new AudioContext();
+
+let currentInterval = null;
+let startNote = null;
+let correctCount = 0;
+let attempts = 0;
+
+// Timer / duration values (change these to adjust rhythm)
+const DURATION = 0.6; // seconds for each note
+const PAUSE = 0.6;    // seconds between notes
+
+// Interval name → semitone count
+const intervalMap = {
+  "2nd": 2,
+  "3rd": 4,
+  "4th": 5,
+  "5th": 7,
+  "6th": 9,
+  "7th": 11,
+  "Octave": 12
+};
+
+/* === SOUND GENERATION SECTION ===
+   Currently uses an oscillator.
+   Replace with piano samples if desired.
+*/
+function playTone(freq, duration, delay=0) {
+  const osc = ctx.createOscillator(); // <-- oscillator
+  const gain = ctx.createGain();
+  osc.type = "sine";                   // change to 'triangle', 'square', 'sawtooth' if desired
+  osc.frequency.value = freq;
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(ctx.currentTime + delay);
+  osc.stop(ctx.currentTime + delay + duration);
+}
+/* === END SOUND GENERATION SECTION === */
+
+function midiToFreq(m) {
+  return 440 * Math.pow(2, (m - 69) / 12);
+}
+
+// Play the current interval sequence (melodic -> harmonic)
+function playCurrentInterval() {
+  playTone(midiToFreq(startNote), DURATION, 0);
+  playTone(midiToFreq(startNote + currentInterval), DURATION, DURATION + PAUSE);
+  playTone(midiToFreq(startNote), DURATION, 2 * DURATION + 2 * PAUSE);
+  playTone(midiToFreq(startNote + currentInterval), DURATION, 2 * DURATION + 2 * PAUSE);
+}
+
+function startRound() {
+  const enabled = Array.from(document.querySelectorAll('.intervals input:checked'))
+                       .map(c => c.value);
+  if (enabled.length === 0) {
+    document.getElementById("status").textContent = "Select at least one interval!";
+    return;
+  }
+
+  // Pick random base note
+  startNote = 48 + Math.floor(Math.random() * 25);
+  // Pick random interval
+  const rand = enabled[Math.floor(Math.random() * enabled.length)];
+  currentInterval = intervalMap[rand];
+
+  playCurrentInterval();
+
+  // Show answer buttons
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+  enabled.forEach(val => {
+    const btn = document.createElement("button");
+    btn.textContent = val;
+    btn.onclick = () => checkAnswer(val);
+    answers.appendChild(btn);
+  });
+
+  document.getElementById("status").textContent = "Listen and choose!";
+}
+
+function checkAnswer(val) {
+  attempts++;
+  if (intervalMap[val] === currentInterval) {
+    correctCount++;
+    document.getElementById("status").textContent = "✅ Correct!";
+  } else {
+    const correctName = Object.keys(intervalMap).find(k => intervalMap[k] === currentInterval);
+    document.getElementById("status").textContent = "❌ Wrong. It was " + correctName;
+  }
+  updateScore();
+  setTimeout(startRound, 1500); // next round
+}
+
+function updateScore() {
+  const percent = attempts > 0 ? ((correctCount / attempts) * 100).toFixed(1) : 0;
+  document.getElementById("score").textContent = 
+    `Score: ${correctCount}/${attempts} (${percent}%)`;
+}
+
+// Button events
+document.getElementById("startBtn").onclick = () => {
+  ctx.resume();
+  correctCount = 0;
+  attempts = 0;
+  updateScore();
+  startRound();
+};
+
+document.getElementById("repeatBtn").onclick = () => {
+  if (currentInterval !== null) playCurrentInterval();
+};
+
+document.getElementById("resetBtn").onclick = () => {
+  correctCount = 0;
+  attempts = 0;
+  updateScore();
+  document.getElementById("status").textContent = "Score reset. Press Start to Begin.";
+};
+</script>
+</body>
+</html>

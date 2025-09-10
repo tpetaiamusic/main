@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuaimanu B. Petaia</title>
+
+  <!-- Google Font: Cinzel -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    /* ==============================
+       Header
+    ============================== */
+    header {
+      width: 100%;
+      height: 250px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      background: url("https://tpetaiamusic.neocities.org/images/piano-4726021_1280.jpg") no-repeat center bottom;
+      background-size: cover;
+      background-position: center calc(100% + 125px);
+      color: #FFFFFF;
+      box-sizing: border-box;
+      padding: 20px;
+      border: 1px solid #001F54;
+      outline: 5px solid #001F54;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    /* Icon image overlay */
+    .header-icon {
+      position: absolute;
+      top: 20px;
+      width: auto;
+      height: 250px;
+    }
+
+    /* Name text below icon, on top of background */
+    .header-title {
+      position: absolute;
+      top: 130px;
+      font-size: 36px;
+      font-weight: bold;
+      text-align: center;
+      color: #FFFFFF;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Responsive mobile adjustments */
+    @media (max-width: 768px) {
+      header {
+        height: auto;
+        flex-direction: column;
+        padding: 20px 10px;
+      }
+
+      .header-icon {
+        position: relative;
+        top: 0;
+        height: 80px;
+        max-height: none;
+        margin-bottom: 10px;
+      }
+
+      .header-title {
+        position: relative;
+        top: 0;
+        font-size: 28px;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER with background and overlaid icon and text -->
+  <header>
+    <img
+      src="https://tpetaiamusic.neocities.org/icons/Copilot_20250907_160815.png"
+      alt="Icon"
+      class="header-icon"
+    />
+    <div class="header-title">Tuaimanu B. Petaia</div>
+  </header>
+
+</body>
+</html>

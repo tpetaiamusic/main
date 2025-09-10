@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Showcase</title>
+  <style>
+    :root {
+      --max-width: 1100px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0b0c10; color: #eaf0f6; display: grid; place-items: start center; min-height: 100svh;
+    }
+    .wrap { width: min(100%, var(--max-width)); padding: 32px 16px; }
+    h1 { margin: 0 0 16px; font-weight: 700; font-size: clamp(1.25rem, 1rem + 2vw, 2rem); }
+    p.lead { margin: 0 0 24px; opacity: .8; }
+
+    /* Responsive grid that adapts from 1 → 2 → 3 columns */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 16px;
+    }
+
+    /* Each card */
+    .card { background: #11141a; border: 1px solid #1e293b; border-radius: 16px; overflow: hidden; }
+    .card:hover { border-color: #334155; }
+    .card .meta { padding: 12px 14px; }
+    .card h2 { font-size: 1rem; margin: 0 0 4px; }
+    .card .desc { font-size: .9rem; opacity: .8; margin: 0; }
+
+    /* Make the embed truly responsive */
+    .video {
+      /* Use CSS aspect-ratio when supported */
+      aspect-ratio: 16 / 9;
+      background: #000;
+      width: 100%;
+      position: relative;
+    }
+    .video iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+
+    /* Optional: graceful fallback for browsers without aspect-ratio */
+    @supports not (aspect-ratio: 16/9) {
+      .video { height: 0; padding-bottom: 56.25%; }
+    }
+
+    /* Small helper styles */
+    .grid-note { margin-top: 12px; font-size: .85rem; opacity: .7; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Video Showcase</h1>
+    <p class="lead">Drop in more videos by duplicating a <code>.card</code>. The embeds scale automatically to their container.</p>
+
+    <section class="grid" aria-label="YouTube video gallery">
+      <!-- Card 1 -->
+      <article class="card">
+        <div class="video">
+          <!-- Replace dQw4w9WgXcQ with your YouTube ID -->
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1"
+            title="Video 1"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+        <div class="meta">
+          <h2>Sample Title 1</h2>
+          <p class="desc">Short description for the first video.</p>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card">
+        <div class="video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/5qap5aO4i9A?rel=0&modestbranding=1"
+            title="Video 2"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+        <div class="meta">
+          <h2>Sample Title 2</h2>
+          <p class="desc">Another short description.</p>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card">
+        <div class="video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/ktvTqknDobU?rel=0&modestbranding=1"
+            title="Video 3"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+        <div class="meta">
+          <h2>Sample Title 3</h2>
+          <p class="desc">Describe what viewers will see.</p>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card">
+        <div class="video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0&modestbranding=1"
+            title="Video 4"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+        <div class="meta">
+          <h2>Sample Title 4</h2>
+          <p class="desc">Add any notes or credits here.</p>
+        </div>
+      </article>
+    </section>
+
+    <p class="grid-note">Tip: change the <code>minmax(min(100%, 320px), 1fr)</code> value to adjust the smallest card width.</p>
+  </main>
+</body>
+</html>

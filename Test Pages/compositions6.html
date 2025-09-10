@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compositions - Sidebar Player</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fafafa;
+    color: #001F54;
+    display: flex;
+    height: 100vh;
+  }
+
+  .sidebar {
+    width: 220px;
+    background: #001F54;
+    color: white;
+    padding: 20px;
+  }
+
+  .sidebar h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .playlist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .playlist li {
+    padding: 10px;
+    cursor: pointer;
+  }
+  .playlist li.active {
+    background: white;
+    color: #001F54;
+  }
+
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    padding: 15px;
+    border-bottom: 2px solid #001F54;
+    gap: 15px;
+  }
+
+  .controls button {
+    font-size: 22px;
+    padding: 10px 15px;
+    cursor: pointer;
+    background: #001F54;
+    color: white;
+    border: none;
+  }
+
+  .progress {
+    height: 6px;
+    background: #ddd;
+    cursor: pointer;
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 0 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0;
+    background: #001F54;
+  }
+
+  .content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Playlist</h2>
+    <ul class="playlist">
+      <li data-src="compositions/track1.mp3">Track 1 – Allegro in C</li>
+      <li data-src="compositions/track2.mp3">Track 2 – Nocturne in G</li>
+      <li data-src="compositions/track3.mp3">Track 3 – Fugue in D</li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="controls">
+      <button id="prev">⏮</button>
+      <button id="play">▶</button>
+      <button id="next">⏭</button>
+      <div class="progress"><div class="progress-bar"></div></div>
+    </div>
+    <div class="content">🎼 Select a track</div>
+    <audio id="audio" preload="metadata"></audio>
+  </div>
+
+<script>
+  const audio = document.getElementById("audio");
+  const playBtn = document.getElementById("play");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const progress = document.querySelector(".progress");
+  const progressBar = document.querySelector(".progress-bar");
+  const playlist = document.querySelectorAll(".playlist li");
+  const content = document.querySelector(".content");
+
+  let currentTrack = 0;
+
+  function loadTrack(index) {
+    playlist.forEach(li => li.classList.remove("active"));
+    playlist[index].classList.add("active");
+    audio.src = playlist[index].dataset.src;
+    content.textContent = playlist[index].textContent;
+    audio.play();
+    playBtn.textContent = "❚❚";
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play();
+      playBtn.textContent = "❚❚";
+    } else {
+      audio.pause();
+      playBtn.textContent = "▶";
+    }
+  });
+
+  prevBtn.addEventListener("click", () => {
+    currentTrack = (currentTrack - 1 + playlist.length) % playlist.length;
+    loadTrack(currentTrack);
+  });
+
+  nextBtn.addEventListener("click", () => {
+    currentTrack = (currentTrack + 1) % playlist.length;
+    loadTrack(currentTrack);
+  });
+
+  audio.addEventListener("ended", () => nextBtn.click());
+  audio.addEventListener("timeupdate", () => {
+    progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+  });
+
+  progress.addEventListener("click", e => {
+    const rect = progress.getBoundingClientRect();
+    audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+  });
+
+  playlist.forEach((li, index) => {
+    li.addEventListener("click", () => {
+      currentTrack = index;
+      loadTrack(currentTrack);
+    });
+  });
+</script>
+</body>
+</html>

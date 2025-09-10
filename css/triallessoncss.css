@@ -1,0 +1,108 @@
+/* ==========================
+   Intake Form - Clean Visual Style
+========================== */
+.event-form {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: Arial, sans-serif;
+}
+
+/* Labels */
+.event-form label {
+  display: block;
+  margin-bottom: 6px; /* tighter spacing between label and input */
+}
+
+/* Inputs, Textareas, Selects */
+.event-form input,
+.event-form textarea,
+.event-form select {
+  width: 100%;
+  padding: 6px;
+  font-size: 0.9rem;
+  margin-top: 2px; /* reduced top margin */
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Textareas */
+.event-form textarea {
+  resize: vertical;
+}
+
+/* Submit Button */
+.event-form button {
+  background: #1a3d7c;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.event-form button:hover {
+  background: #0d2a56;
+}
+
+/* ==========================
+   Time Checkboxes - Vertical, Aligned
+========================== */
+.event-form .time-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;          /* space between box and text */
+  margin-bottom: 2px; 
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.event-form .time-options input[type="checkbox"] {
+  flex-shrink: 0;     /* keep checkbox from shrinking */
+  width: 16px;
+  height: 16px;
+}
+
+/* ==========================
+   Day Checkboxes - Vertical, Left-aligned
+========================== */
+.event-form .day-options {
+  display: flex;
+  flex-direction: column; /* stack vertically */
+  gap: 2px;               /* minimal spacing */
+  margin: 6px 0 16px 0;
+}
+
+.event-form .day-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;   /* space between checkbox and label */
+}
+
+.event-form .day-checkbox input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+/* Optional: remove extra spacing after each checkbox */
+.event-form .day-checkbox label,
+.event-form .time-options label {
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================
+   Responsive Adjustments
+========================== */
+@media (max-width: 500px) {
+  .event-form {
+    padding: 15px;
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Note Identification Game</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background: #f0f0f0;
+    text-align: center;
+    padding: 2rem;
+  }
+  #note-display {
+    font-size: 4rem;
+    margin: 2rem 0;
+  }
+  .note-button {
+    font-size: 1.2rem;
+    padding: 0.5rem 1rem;
+    margin: 0.3rem;
+    cursor: pointer;
+  }
+  #feedback {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+  }
+  #score {
+    margin-top: 1rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>Note Identification Game</h1>
+<p>Identify the note shown!</p>
+
+<div id="note-display">?</div>
+
+<div id="buttons">
+  <button class="note-button">C</button>
+  <button class="note-button">D</button>
+  <button class="note-button">E</button>
+  <button class="note-button">F</button>
+  <button class="note-button">G</button>
+  <button class="note-button">A</button>
+  <button class="note-button">B</button>
+</div>
+
+<div id="feedback"></div>
+<div id="score">Score: 0</div>
+
+<script>
+  const notes = ["C","D","E","F","G","A","B"];
+  let currentNote = "";
+  let score = 0;
+
+  const noteDisplay = document.getElementById('note-display');
+  const feedback = document.getElementById('feedback');
+  const scoreDisplay = document.getElementById('score');
+  const buttons = document.querySelectorAll('.note-button');
+
+  function pickNote() {
+    currentNote = notes[Math.floor(Math.random() * notes.length)];
+    noteDisplay.textContent = currentNote; // For now, we just show the letter
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      if(button.textContent === currentNote) {
+        feedback.textContent = "Correct!";
+        feedback.style.color = "green";
+        score++;
+      } else {
+        feedback.textContent = `Incorrect! It was ${currentNote}`;
+        feedback.style.color = "red";
+      }
+      scoreDisplay.textContent = "Score: " + score;
+      pickNote();
+    });
+  });
+
+  // Initialize first note
+  pickNote();
+</script>
+
+</body>
+</html>

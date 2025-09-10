@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegant Navbar 1</title>
+<style>
+/* ===== Shared Layout ===== */
+body {
+  margin: 0;
+  font-family: "Cinzel", serif;
+  background: #fafafa;
+}
+header {
+  text-align: center;
+  padding: 20px 0 10px;
+}
+header h1 {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 0;
+  color: #001F54;
+}
+
+/* ===== Navbar ===== */
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  padding: 0.5rem 1rem;
+  border-bottom: 3px solid #d4af37; /* gold line */
+  position: relative;
+  z-index: 10;
+}
+
+nav .nav-links {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+nav .nav-links li {
+  margin: 0 1.2rem;
+  position: relative;
+}
+
+nav .nav-links a {
+  text-decoration: none;
+  font-weight: 500;
+  color: #001F54;
+  padding: 8px 6px;
+  transition: color 0.3s;
+}
+
+nav .nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background: #d4af37;
+  transition: width 0.3s;
+}
+
+nav .nav-links a:hover {
+  color: #d4af37;
+}
+
+nav .nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Hamburger */
+nav .nav-toggle {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #001F54;
+  background: white;
+  border: none;
+}
+
+/* ===== Mobile ===== */
+@media screen and (max-width: 768px) {
+  nav {
+    justify-content: space-between;
+  }
+  nav .nav-toggle {
+    display: block;
+  }
+  nav .nav-links {
+    flex-direction: column;
+    display: none;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border-top: 2px solid #d4af37;
+  }
+  nav .nav-links.active {
+    display: flex;
+  }
+  nav .nav-links li {
+    margin: 1rem 0;
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Tuaimanu B. Petaia</h1>
+  </header>
+  <nav>
+    <button class="nav-toggle" id="nav-toggle">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Lessons</a></li>
+      <li><a href="#">Accompaniment</a></li>
+      <li><a href="#">Compositions</a></li>
+      <li><a href="#">Recordings</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+  </nav>
+</div>
+<script>
+document.getElementById("nav-toggle").addEventListener("click", function() {
+  document.getElementById("nav-links").classList.toggle("active");
+});
+</script>
+</body>
+</html>

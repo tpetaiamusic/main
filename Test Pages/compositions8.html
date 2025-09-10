@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centered Multi-Track Audio Player</title>
+<style>
+/* ==========================
+   Scoped Audio Player Styles
+========================== */
+#audio-player-container {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centers the track divs horizontally */
+}
+
+#audio-player-container .track {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    padding: 10px;
+    margin: 0 auto 15px; /* horizontal centering + bottom spacing */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 1px solid #ccc;
+    max-width: 650px;
+    transition: all 0.3s ease;
+    text-align: left; /* keep all text left-aligned */
+}
+
+#audio-player-container .track-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+#audio-player-container .track-header {
+    display: flex;
+    align-items: center;
+}
+
+#audio-player-container .play-btn {
+    width: 40px;
+    height: 40px;
+    background: navy;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 50%;
+    margin-right: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+#audio-player-container .progress-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+}
+
+#audio-player-container .progress {
+    flex: 1;
+    height: 6px;
+    background: #ddd;
+    margin-right: 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+#audio-player-container .progress-filled {
+    width: 0%;
+    height: 100%;
+    background: #A3C1AD;
+}
+
+#audio-player-container .time {
+    width: 50px;
+    font-size: 0.85em;
+}
+
+#audio-player-container .icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+#audio-player-container .icon-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+#audio-player-container .volume-slider {
+    width: 80px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+#audio-player-container .pdf-link img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Description animation */
+#audio-player-container .description {
+    max-height: 0;
+    overflow: hidden;
+    margin-top: 0;
+    font-size: 0.9em;
+    color: #333;
+    transition: max-height 0.5s ease;
+}
+
+#audio-player-container .description p {
+    margin: 5px 0;
+}
+</style>
+</head>
+<body>
+
+<div id="audio-player-container">
+
+  <div class="track">
+      <div class="track-title">Johann Sebastian Bach – Prelude in C Major</div>
+      <div class="track-header">
+          <button class="play-btn">▶</button>
+          <div class="progress-container">
+              <div class="progress">
+                  <div class="progress-filled"></div>
+              </div>
+              <div class="time">0:00</div>
+          </div>
+          <input type="range" min="0" max="1" step="0.01" value="1" class="volume-slider">
+          <a class="icon-btn" href="track1.mp3" download>
+              <img src="https://tpetaiamusic.neocities.org/icons/60740.png" alt="Download">
+          </a>
+          <a class="pdf-link" href="https://example.com/score1" target="_blank">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/PDF_file_icon.svg" alt="PDF">
+          </a>
+      </div>
+      <div class="description">
+          <p><strong>Notes:</strong> This piece is an example of Bach's simple yet profound prelude style.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat.</p>
+          <p>
+          Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+          </p>
+      </div>
+      <audio src="track1.mp3"></audio>
+  </div>
+
+  <div class="track">
+      <div class="track-title">Ludwig van Beethoven – Moonlight Sonata, 1st Movement</div>
+      <div class="track-header">
+          <button class="play-btn">▶</button>
+          <div class="progress-container">
+              <div class="progress">
+                  <div class="progress-filled"></div>
+              </div>
+              <div class="time">0:00</div>
+          </div>
+          <input type="range" min="0" max="1" step="0.01" value="1" class="volume-slider">
+          <a class="icon-btn" href="track2.mp3" download>
+              <img src="https://tpetaiamusic.neocities.org/icons/60740.png" alt="Download">
+          </a>
+          <a class="pdf-link" href="https://example.com/score2" target="_blank">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/PDF_file_icon.svg" alt="PDF">
+          </a>
+      </div>
+      <div class="description">
+          <p><strong>Notes:</strong> Known for its expressive and somber tone, one of Beethoven's most famous piano works.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat.</p>
+      </div>
+      <audio src="track2.mp3"></audio>
+  </div>
+
+</div>
+
+<script>
+const tracks = document.querySelectorAll('#audio-player-container .track');
+
+tracks.forEach(track => {
+    const playBtn = track.querySelector('.play-btn');
+    const audio = track.querySelector('audio');
+    const progress = track.querySelector('.progress');
+    const progressFilled = track.querySelector('.progress-filled');
+    const time = track.querySelector('.time');
+    const volumeSlider = track.querySelector('.volume-slider');
+    const description = track.querySelector('.description');
+
+    playBtn.addEventListener('click', () => {
+        if(audio.paused) {
+            // Pause all other tracks
+            document.querySelectorAll('#audio-player-container .track').forEach(t => {
+                const a = t.querySelector('audio');
+                const desc = t.querySelector('.description');
+                if(a !== audio) a.pause();
+                t.querySelector('.play-btn').textContent = '▶';
+                desc.style.maxHeight = '0';
+            });
+
+            // Play this track
+            audio.play();
+            playBtn.textContent = '⏸';
+
+            // Animate description
+            description.style.display = 'block';
+            const height = description.scrollHeight + "px";
+            description.style.maxHeight = height;
+        } else {
+            audio.pause();
+            playBtn.textContent = '▶';
+            description.style.maxHeight = '0';
+        }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+        const percent = (audio.currentTime / audio.duration) * 100;
+        progressFilled.style.width = percent + '%';
+
+        let minutes = Math.floor(audio.currentTime / 60);
+        let seconds = Math.floor(audio.currentTime % 60);
+        if(seconds < 10) seconds = '0' + seconds;
+        time.textContent = minutes + ':' + seconds;
+    });
+
+    progress.addEventListener('click', (e) => {
+        const width = progress.offsetWidth;
+        const clickX = e.offsetX;
+        const duration = audio.duration;
+        audio.currentTime = (clickX / width) * duration;
+    });
+
+    audio.addEventListener('ended', () => {
+        playBtn.textContent = '▶';
+        description.style.maxHeight = '0';
+    });
+
+    volumeSlider.addEventListener('input', () => {
+        audio.volume = volumeSlider.value;
+    });
+});
+</script>
+
+</body>
+</html>

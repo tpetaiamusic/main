@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Form</title>
+  <style>
+    /* Form scaling + style */
+    .event-form {
+      max-width: 500px;   /* keeps it from stretching too wide */
+      margin: auto;       /* centers form on page */
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      font-size: 0.9rem;  /* slightly smaller text */
+      font-family: Arial, sans-serif;
+    }
+
+    .event-form label {
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .event-form input,
+    .event-form textarea,
+    .event-form select {
+      width: 100%;
+      padding: 6px;
+      font-size: 0.9rem;
+      margin-top: 4px;
+      box-sizing: border-box;
+    }
+
+    .event-form button {
+      background: #1a3d7c;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .event-form button:hover {
+      background: #0d2a56;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="eventForm" class="event-form" action="https://formsubmit.co/mpetaia90@outlook.com" method="POST">
+
+    <label>
+      Full Name<span style="color:red;">*</span>:<br>
+      <input type="text" name="fullName" required>
+    </label>
+
+    <label>
+      Instrument<span style="color:red;">*</span>:<br>
+      <input type="text" name="instrument" required>
+    </label>
+
+    <label>
+      Email<span style="color:red;">*</span>:<br>
+      <input type="email" name="email" required>
+    </label>
+
+    <label>
+      Date of Event<span style="color:red;">*</span>:<br>
+      <input type="date" id="eventDate" name="eventDate" required>
+    </label>
+
+    <label>
+      Address of Event<span style="color:red;">*</span>:<br>
+      <textarea name="eventAddress" rows="3" required></textarea>
+    </label>
+
+    <label>
+      Piano at Venue<span style="color:red;">*</span>:<br>
+      <select name="pianoVenue" required>
+        <option value="">--Select--</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+    </label>
+
+    <label>
+      Complete Repertoire<span style="color:red;">*</span>:<br>
+      <textarea name="repertoire" rows="3" required>Piece(s) - Composer</textarea>
+    </label>
+
+    <label>
+      Music available on IMSLP?<span style="color:red;">*</span><br>
+      <select name="imslp" required>
+        <option value="">--Select--</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+    </label>
+    
+    <!-- Honeypot field -->
+    <input type="hidden" name="_gotcha" style="display:none">
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    (function() {
+      const eventDate = document.getElementById("eventDate");
+
+      // Step 1: calculate min date (today + 30 days)
+      const today = new Date();
+      today.setDate(today.getDate() + 30);
+      const minDate = today.toISOString().split("T")[0];
+      eventDate.min = minDate;
+
+      // Step 2: define blocked holiday dates (YYYY-MM-DD format)
+      const blockedDates = [
+        "2025-12-25", // Christmas
+        "2025-11-27", // Thanksgiving
+        "2026-01-01", // New Year's Day
+        "2025-07-04"  // Independence Day
+      ];
+
+      // Step 3: validation on change
+      eventDate.addEventListener("input", function () {
+        const chosenDate = new Date(this.value);
+
+        // Block weekends (0 = Sunday, 6 = Saturday)
+        if (chosenDate.getDay() === 0 || chosenDate.getDay() === 6) {
+          alert("Weekends are unavailable. Please pick a weekday.");
+          this.value = "";
+          return;
+        }
+
+        // Block holidays
+        if (blockedDates.includes(this.value)) {
+          alert("That date is unavailable (holiday). Please pick another.");
+          this.value = "";
+          return;
+        }
+      });
+    })();
+  </script>
+  
+</body>
+</html>

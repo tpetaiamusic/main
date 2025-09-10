@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expandable Compositions with Scalable Audio Player</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    color: #001F54;
+  }
+
+  /* Adjustable container width */
+  .container {
+    max-width: 500px; /* change this and the inner elements scale */
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+
+  .composition {
+    background: #ffffff;
+    border: 1px solid #001F54;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+
+  .composition-title {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  /* PLAYER FLEX LAYOUT */
+  .player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .download-btn,
+  .play-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 0; /* sharp corners */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: 1px solid #001F54;
+    font-size: 16px;
+  }
+
+  .download-btn {
+    text-decoration: none;
+    background: #e6e6e6;
+    color: #001F54;
+  }
+
+  .download-btn:hover {
+    background: #ccc;
+  }
+
+  .play-btn {
+    background: #001F54;
+    color: #fff;
+  }
+
+  .play-btn:hover {
+    background: #003080;
+  }
+
+  /* PROGRESS BAR FLEXIBLE */
+  .progress {
+    flex: 1 1 auto;
+    height: 6px;
+    background: #ddd;
+    border-radius: 0;
+    overflow: hidden;
+    cursor: pointer;
+    min-width: 100px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0;
+    background: #001F54;
+  }
+
+  /* CIRCULAR VOLUME CONTROL */
+  .volume-slider-wrapper {
+    position: relative;
+    width: 36px;
+    height: 36px;
+  }
+
+  .volume-slider {
+    position: absolute;
+    top: 0; left: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #ddd;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  .volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #001F54;
+    border: 1px solid #001F54;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .volume-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #001F54;
+    border: 1px solid #001F54;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .time-display {
+    font-size: 14px;
+    color: #333;
+    min-width: 70px;
+    text-align: right;
+  }
+
+  .description {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.4s ease;
+    margin-top: 0;
+  }
+
+  .composition.expanded .description {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 10px;
+  }
+
+  .description p {
+    margin: 8px 0;
+    line-height: 1.5;
+  }
+
+  audio {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="composition">
+    <div class="composition-title">Track 1 – Allegro in C</div>
+    <div class="player">
+      <a class="download-btn" href="compositions/track1.mp3" download title="Download Track">⬇</a>
+      <button class="play-btn">▶</button>
+      <div class="progress"><div class="progress-bar"></div></div>
+      <div class="volume-slider-wrapper">
+        <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1">
+      </div>
+      <div class="time-display">0:00 / 0:00</div>
+      <audio src="compositions/track1.mp3"></audio>
+    </div>
+    <div class="description">
+      <p>Lorem ipsum dolor sit amet...</p>
+    </div>
+  </div>
+
+  <div class="composition">
+    <div class="composition-title">Track 2 – Nocturne in G</div>
+    <div class="player">
+      <a class="download-btn" href="compositions/track2.mp3" download title="Download Track">⬇</a>
+      <button class="play-btn">▶</button>
+      <div class="progress"><div class="progress-bar"></div></div>
+      <div class="volume-slider-wrapper">
+        <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1">
+      </div>
+      <div class="time-display">0:00 / 0:00</div>
+      <audio src="compositions/track2.mp3"></audio>
+    </div>
+    <div class="description">
+      <p>This nocturne explores lyrical, flowing lines...</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function formatTime(seconds) {
+  if (isNaN(seconds)) return "0:00";
+  const minutes = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return minutes + ":" + (secs < 10 ? "0" : "") + secs;
+}
+
+document.querySelectorAll(".composition").forEach(composition => {
+  const button = composition.querySelector(".play-btn");
+  const progress = composition.querySelector(".progress");
+  const progressBar = composition.querySelector(".progress-bar");
+  const audio = composition.querySelector("audio");
+  const timeDisplay = composition.querySelector(".time-display");
+  const volumeSlider = composition.querySelector(".volume-slider");
+
+  audio.addEventListener("loadedmetadata", () => {
+    timeDisplay.textContent = "0:00 / " + formatTime(audio.duration);
+  });
+
+  button.addEventListener("click", () => {
+    if (!audio.paused) {
+      audio.pause();
+      button.textContent = "▶";
+      composition.classList.remove("expanded");
+    } else {
+      document.querySelectorAll("audio").forEach(a => a.pause());
+      document.querySelectorAll(".play-btn").forEach(b => b.textContent = "▶");
+      document.querySelectorAll(".composition").forEach(c => c.classList.remove("expanded"));
+
+      audio.play();
+      button.textContent = "❚❚";
+      composition.classList.add("expanded");
+    }
+  });
+
+  audio.addEventListener("timeupdate", () => {
+    progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+    timeDisplay.textContent = formatTime(audio.currentTime) + " / " + formatTime(audio.duration);
+  });
+
+  audio.addEventListener("ended", () => {
+    button.textContent = "▶";
+    composition.classList.remove("expanded");
+    progressBar.style.width = "0%";
+    timeDisplay.textContent = "0:00 / " + formatTime(audio.duration);
+  });
+
+  progress.addEventListener("click", e => {
+    const rect = progress.getBoundingClientRect();
+    const percent = (e.clientX - rect.left) / rect.width;
+    audio.currentTime = percent * audio.duration;
+  });
+
+  volumeSlider.addEventListener("input", e => {
+    audio.volume = e.target.value;
+  });
+});
+</script>
+
+</body>
+</html>

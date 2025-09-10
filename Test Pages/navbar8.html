@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Header and Navbar</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Header Styles ---------- */
+    header {
+      background: url('https://tpetaiamusic.neocities.org/images/Copilot_20250831_220639.png') no-repeat center center;
+      background-size: cover;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 48px;
+      font-weight: bold;
+      color: white;
+      margin: 0;
+    }
+
+    /* ---------- Navbar Styles ---------- */
+    nav {
+      background-color: rgba(0,0,0,0.7); /* semi-transparent overlay */
+    }
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      margin: 0;
+      padding: 10px 0;
+    }
+    .nav-links li {
+      margin: 0 15px;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-family: 'Cinzel', serif;
+      font-weight: bold;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover {
+      color: #FFD700; /* optional hover color */
+    }
+
+    /* ---------- Hamburger for Mobile ---------- */
+    .nav-toggle {
+      display: none;
+      font-size: 28px;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      top: 15px;
+      right: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .nav-links li {
+        margin: 10px 0;
+      }
+      .nav-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Tuaimanu B. Petaia</h1>
+  </header>
+
+  <nav>
+    <div class="nav-toggle" id="nav-toggle">&#9776;</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Lessons</a></li>
+      <li><a href="#">Accompaniment</a></li>
+      <li><a href="#">Compositions</a></li>
+      <li><a href="#">Recordings</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+  </nav>
+
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>

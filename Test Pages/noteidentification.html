@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Note Identification Game - Staff Version</title>
+<style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #f0f0f0;
+    padding: 2rem;
+  }
+  h1 {
+    margin-bottom: 1rem;
+  }
+  #staff {
+    position: relative;
+    width: 300px;
+    height: 120px;
+    margin: 1rem auto;
+    border-top: 1px solid black;
+    border-bottom: 1px solid black;
+  }
+  .line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: black;
+  }
+  .note {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+  }
+  #buttons {
+    margin-top: 1rem;
+  }
+  .note-button {
+    font-size: 1.2rem;
+    padding: 0.5rem 1rem;
+    margin: 0.2rem;
+    cursor: pointer;
+  }
+  #feedback {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+  }
+  #score {
+    margin-top: 0.5rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>Note Identification Game</h1>
+<p>Click the correct note name for the note shown on the staff!</p>
+
+<div id="staff">
+  <!-- Staff lines -->
+  <div class="line" style="top: 0%;"></div>
+  <div class="line" style="top: 25%;"></div>
+  <div class="line" style="top: 50%;"></div>
+  <div class="line" style="top: 75%;"></div>
+  <div class="line" style="top: 100%;"></div>
+</div>
+
+<div id="buttons">
+  <button class="note-button">C</button>
+  <button class="note-button">D</button>
+  <button class="note-button">E</button>
+  <button class="note-button">F</button>
+  <button class="note-button">G</button>
+  <button class="note-button">A</button>
+  <button class="note-button">B</button>
+</div>
+
+<div id="feedback"></div>
+<div id="score">Score: 0</div>
+
+<script>
+  const notes = [
+    {name: "C", top: "100%"},
+    {name: "D", top: "87.5%"},
+    {name: "E", top: "75%"},
+    {name: "F", top: "62.5%"},
+    {name: "G", top: "50%"},
+    {name: "A", top: "37.5%"},
+    {name: "B", top: "25%"}
+  ];
+
+  let currentNote = null;
+  let score = 0;
+
+  const staff = document.getElementById("staff");
+  const feedback = document.getElementById("feedback");
+  const scoreDisplay = document.getElementById("score");
+  const buttons = document.querySelectorAll(".note-button");
+
+  function pickNote() {
+    // Remove old note
+    const oldNote = document.querySelector(".note");
+    if(oldNote) oldNote.remove();
+
+    currentNote = notes[Math.floor(Math.random() * notes.length)];
+
+    const noteElem = document.createElement("div");
+    noteElem.className = "note";
+    noteElem.textContent = "●"; // simple note symbol
+    noteElem.style.top = currentNote.top;
+    staff.appendChild(noteElem);
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      if(button.textContent === currentNote.name) {
+        feedback.textContent = "Correct!";
+        feedback.style.color = "green";
+        score++;
+      } else {
+        feedback.textContent = `Incorrect! It was ${currentNote.name}`;
+        feedback.style.color = "red";
+      }
+      scoreDisplay.textContent = "Score: " + score;
+      pickNote();
+    });
+  });
+
+  pickNote();
+</script>
+
+</body>
+</html>

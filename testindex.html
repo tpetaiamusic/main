@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuaimanu B. Petaia | Pianist</title>
+  <!-- CSS Links -->
+  <link rel="stylesheet" href="css/navigationbar.css" />
+  <link rel="stylesheet" href="css/accompanimentform.css" />
+  <link rel="stylesheet" href="css/recordings.css" />
+  <link rel="stylesheet" href="css/compositions.css" />
+  <link rel="stylesheet" href="css/lessons.css" />
+  <link rel="stylesheet" href="css/triallessoncss.css" />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel&display=swap" rel="stylesheet" />
+
+<style>
+/* ====================================
+   MASTER SITE WIDTH VARIABLE
+   CHANGE THIS SINGLE NUMBER TO RESIZE
+==================================== */
+:root {
+  --site-width: 800px; /* 👈 EDIT THIS VALUE */
+}
+
+/* ==========================
+   Global Styles
+========================== */
+body {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+.container {
+  max-width: var(--site-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================
+   Header with Background
+========================== */
+header {
+  max-width: var(--site-width);
+  margin: 20px auto;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  background: url("https://tpetaiamusic.neocities.org/images/piano-4726021_1280.jpg") center/cover no-repeat;
+  color: #ffffff;
+  box-sizing: border-box;
+  padding: 20px;
+  border: 1px solid #001F54;
+  outline: 5px solid #001F54;
+  position: relative;
+}
+
+/* Dark overlay for readability */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+header h1 {
+  font-size: 42px;
+  margin: 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================
+   Navbar
+========================== */
+nav {
+  max-width: var(--site-width);
+  width: var(--site-width); /* NAVBAR WIDTH MATCHES HEADER */
+  margin: 0 auto 20px;
+  position: relative;
+  z-index: 1000;
+}
+
+nav ul {
+  padding-bottom: 2px;
+  border-bottom: 2px solid #4E1B12;
+  border-top: 2px solid #4E1B12;
+  display: flex;
+  gap: 15px;
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-family: 'Cinzel', serif;
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  color: #001F54;
+}
+
+.nav-toggle {
+  display: none;
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  padding: 10px;
+}
+
+/* ==========================
+   Main Content
+========================== */
+main {
+  display: block;
+  padding: 0 20px;
+  max-width: var(--site-width);
+  margin: 0 auto;
+}
+
+.content-wrapper h2 {
+  margin-top: 1.5em;
+  font-size: 22px;
+  font-family: 'Cinzel', serif;
+  color: #001F54;
+}
+
+/* ==========================
+   Footer
+========================== */
+footer {
+  max-width: var(--site-width);
+  background-color: #001F54;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  font-family: 'Cinzel', serif;
+  margin: 20px auto;
+  box-sizing: border-box;
+  border: 1px solid black;
+}
+
+footer p {
+  margin: 10px 0;
+  font-size: 10px;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: #A3C1AD;
+}
+
+/* ==========================
+   Overlay / Popup
+========================== */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.overlay.active {
+  display: flex;
+}
+
+.overlay-content {
+  background-color: #fff;
+  padding: 20px;
+  max-width: 800px;
+  width: 90%;
+  position: relative;
+  border-radius: 10px;
+}
+
+.close-overlay {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.overlay-content iframe {
+  width: 100%;
+  height: 400px;
+  margin-bottom: 15px;
+}
+
+/* ==========================
+   Highlight Class
+========================== */
+/* HIGHLIGHT CLASS FOR LIGHT BLUE BACKGROUND */
+.highlight {
+  background-color: #cce6ff; /* light blue */
+  color: #001F54; /* dark text for contrast */
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* ==========================
+   Mobile Tweaks
+========================== */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 36px;
+  }
+
+  body {
+    font-size: 20px;
+    line-height: 1.8;
+  }
+
+  header, footer, nav, main {
+    max-width: 95%;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    text-align: center;
+    width: 100%;       /* full width */
+    margin-top: 10px;  /* appear below button */
+  }
+
+  nav ul.active {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: block;
+    margin-bottom: 5px; /* space before menu */
+  }
+}
+</style>
+
+
+</head>
+<body>
+  <div class="container" style="padding-bottom: 20px;">
+    <header>
+      <h1>Tuaimanu B. Petaia</h1>
+    </header>
+
+    <nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <ul id="nav-links">
+        <li><a href="#" onclick="window.location.reload(); return false;">Home</a></li>
+        <li><a href="lessons.html" data-link>Lessons</a></li>
+        <li><a href="accompaniment.html" data-link>Accompaniment</a></li>
+        <li><a href="compositionsmain.html" data-link>Compositions</a></li>
+        <li><a href="recordings.html" data-link>Recordings</a></li>
+        <li><a href="resources.html" data-link>Resources</a></li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <div class="content-wrapper">
+        <h2>About Me</h2>
+        <p>
+          My name is Tuaimanu Petaia, and I am a pianist/educator active on the Bay Area upper-Peninsula, from Millbrae up to, but not including, San Francisco. I teach one-on-one piano lessons and have done so for the last 15 years, but also serve as an accompanist for a wide variety of contexts.
+        </p>
+        <p>
+          Please click <a href="lessons.html" data-link>here</a> for more information about my teaching and for signups, and 
+          <a href="accompaniment.html" data-link>here</a> for more information about where I've worked as an accompanist and for booking. If you'd like to just make a general inquiry about either lessons or accompanying, please email me at <a href="mailto:mpetaia90@outlook.com">mpetaia90@outlook.com</a>.
+        </p>
+
+        <h2>Education</h2>
+        <p>
+          In the spring of 2021, I completed my Masters of Music Performance at California State University Northridge, in the northeastern part of Los Angeles, under the tutelage of Dr. Dmitry Rachmanov. I also received a solid foundation in both research techniques and theory, two elements of music education I feel are indispensable in the training of young pianists.
+        </p>
+        <p>
+          In 2016 I received my Bachelors of Music degree in Piano Performance from San Francisco State University, under the direction of Dr. Roger Woodward. 
+        </p>
+
+        <h2>Other Interests</h2>
+        <p>
+          In my spare time I enjoy composing, and experimenting in music production.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p>E: mpetaia90@outlook.com | P: 650-999-9999</p>
+    <a href="https://www.youtube.com/@TPetaiaMusic" target="_blank"><img src="https://tpetaiamusic.neocities.org/icons/yt_icon_white_digital.png" alt="YouTube" width="24" /></a>
+    <a href="https://www.instagram.com/samoa_these_hands/?next=%2F" target="_blank"><img src="https://tpetaiamusic.neocities.org/icons/Instagram_Glyph_White.png" alt="Instagram" width="24" /></a>
+    <a href="http://www.facebook.com" target="_blank"><img src="https://tpetaiamusic.neocities.org/icons/Facebook_Logo_Secondary.png" alt="Facebook" width="24" /></a>
+    <a href="http://www.chatgpt.com" target="_blank"><img src="https://tpetaiamusic.neocities.org/icons/OpenAI-white-monoblossom.png" alt="ChatGPT" width="24" /></a>
+    <p>Copyright Tuaimanu B. Petaia, 2025</p>
+  </footer>
+
+  <!-- Navigation Toggle Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const navToggle = document.getElementById("nav-toggle");
+      const navLinks = document.getElementById("nav-links");
+
+      navToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+    });
+  </script>
+
+  <!-- Dynamic Page Loading Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const content = document.getElementById("content");
+      const navLinks = document.getElementById("nav-links");
+
+      document.body.addEventListener("click", e => {
+        const link = e.target.closest("a[data-link]");
+        if (!link) return;
+
+        e.preventDefault();
+        const url = link.getAttribute("href");
+
+        if (url === "#" || link.textContent.trim() === "Home") {
+          content.innerHTML = "<p>Welcome! Select a page from the navbar above.</p>";
+        } else {
+          fetch(url)
+            .then(res => res.text())
+            .then(data => { content.innerHTML = data; })
+            .catch(() => { content.innerHTML = "<p style='color:red;'>Error loading page.</p>"; });
+        }
+
+        navLinks.classList.remove("active");
+      });
+    });
+  </script>
+
+  <!-- Popup Overlay Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const overlay = document.getElementById("composition-overlay");
+      const video = document.getElementById("overlay-video");
+      const description = document.getElementById("overlay-description");
+      const closeBtn = document.getElementById("close-overlay");
+
+      function openOverlay(videoUrl, text) {
+        video.src = videoUrl;
+        description.textContent = text;
+        overlay.classList.add("active");
+        document.body.classList.add("no-scroll");
+      }
+
+      function closeOverlay() {
+        overlay.classList.remove("active");
+        video.src = "";
+        document.body.classList.remove("no-scroll");
+      }
+
+      closeBtn.addEventListener("click", closeOverlay);
+
+      overlay.addEventListener("click", e => {
+        if (e.target === overlay) closeOverlay();
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" || e.key === "Esc") closeOverlay();
+      });
+
+      window.openCompositionOverlay = openOverlay;
+    });
+  </script>
+
+  <!-- Overlay for video and description -->
+  <div id="composition-overlay" class="overlay">
+    <div class="overlay-content">
+      <span id="close-overlay" class="close-overlay" aria-label="Close">&times;</span>
+      <iframe id="overlay-video" src="" frameborder="0" allowfullscreen></iframe>
+      <p id="overlay-description"></p>
+    </div>
+  </div>
+</body>
+</html>

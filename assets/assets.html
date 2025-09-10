@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuaimanu B. Petaia | Combined Assets</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet" />
+
+<style>
+/* =======================
+   Global Styles
+======================= */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Times New Roman', Times, serif;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* =======================
+   Header
+======================= */
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+header h1 {
+  font-size: 48px;
+  font-weight: bold;
+  font-family: "Cinzel", serif;
+}
+
+/* =======================
+   Navbar
+======================= */
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  padding: 0.5rem 1rem;
+  font-family: "Cinzel", serif;
+  position: relative;
+  z-index: 10;
+}
+nav .nav-links {
+  list-style: none;
+  display: flex;
+  margin: 0;
+}
+nav .nav-links li {
+  margin: 0 1rem;
+}
+nav .nav-links a {
+  text-decoration: none;
+  font-weight: 400;
+  cursor: pointer;
+  color: #1D3557;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+nav .nav-links a:hover {
+  background-color: #e0f2f1;
+}
+nav .nav-toggle {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+@media screen and (max-width: 768px) {
+  nav {
+    justify-content: space-between;
+  }
+  nav .nav-toggle {
+    display: block;
+    position: relative;
+    margin: 10px 0;
+    z-index: 100;
+    background-color: white;
+    border-radius: 5px;
+    padding: 0.5rem 0.6rem;
+  }
+  nav .nav-links {
+    flex-direction: column;
+    display: none;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border-top: 1px solid #ccc;
+    z-index: 50;
+  }
+  nav .nav-links.active {
+    display: flex;
+  }
+  nav .nav-links li {
+    margin: 1rem 0;
+    text-align: center;
+  }
+}
+
+/* =======================
+   Video Showcase
+======================= */
+.video-showcase, .video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 20px auto;
+  max-width: 1000px;
+}
+.video-showcase .card, .video-grid .video-item {
+  background: #f1f1f1;
+  padding: 10px;
+  border-radius: 5px;
+  text-align: center;
+}
+
+/* =======================
+   Forms
+======================= */
+.event-form, .simple-form {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  background: #f9f9f9;
+  font-size: 0.9rem;
+}
+.event-form label, .simple-form label {
+  display: block;
+  margin-bottom: 12px;
+}
+.event-form input, .event-form textarea, .event-form select,
+.simple-form input {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+.event-form button, .simple-form button {
+  background: #1d3557;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.event-form button:hover, .simple-form button:hover {
+  background: #0d2a56;
+}
+
+/* =======================
+   Overlay System
+======================= */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  touch-action: none;
+}
+.overlay.active {
+  display: flex;
+}
+body.no-scroll {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
+.overlay-content {
+  position: relative;
+  background: #000;
+  color: #fff;
+  padding: 1rem;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90%;
+  overflow: auto;
+  text-align: center;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.overlay-content iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  border: none;
+}
+.close-overlay {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+  background: rgba(0,0,0,0.3);
+  border-radius: 50%;
+  padding: 0.2rem 0.5rem;
+}
+#overlay-description {
+  margin-top: 1rem;
+  line-height: 1.4;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+
+/* =======================
+   Responsive tweaks
+======================= */
+@media(max-width: 768px) {
+  .video-showcase, .video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <h1>Tuaimanu B. Petaia</h1>
+</header>
+
+<!-- Navbar -->
+<nav>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#" onclick="window.location.reload(); return false;">Home</a></li>
+    <li><a href="lessons.html">Lessons</a></li>
+    <li><a href="accompaniment.html">Accompaniment</a></li>
+    <li><a href="compositionsmain.html">Compositions</a></li>
+    <li><a href="recordings.html">Recordings</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+</nav>
+
+<!-- Video Showcase -->
+<section class="video-showcase">
+  <div class="card">Video 1</div>
+  <div class="card">Video 2</div>
+  <div class="card">Video 3</div>
+  <div class="card">Video 4</div>
+</section>
+
+<!-- Event Form -->
+<form id="eventForm" class="event-form" action="https://formsubmit.co/mpetaia90@outlook.com" method="POST">
+  <label>Full Name<span style="color:red;">*</span>:<br>
+    <input type="text" name="fullName" required>
+  </label>
+  <label>Instrument<span style="color:red;">*</span>:<br>
+    <input type="text" name="instrument" required>
+  </label>
+  <label>Email<span style="color:red;">*</span>:<br>
+    <input type="email" name="email" required>
+  </label>
+  <label>Date of Event<span style="color:red;">*</span>:<br>
+    <input type="date" id="eventDate" name="eventDate" required>
+  </label>
+  <label>Address of Event<span style="color:red;">*</span>:<br>
+    <textarea name="eventAddress" rows="3" required></textarea>
+  </label>
+  <label>Piano at Venue<span style="color:red;">*</span>:<br>
+    <select name="pianoVenue" required>
+      <option value="">--Select--</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+    </select>
+  </label>
+  <label>Complete Repertoire<span style="color:red;">*</span>:<br>
+    <textarea name="repertoire" rows="3" required>Piece(s) - Composer</textarea>
+  </label>
+  <label>Music available on IMSLP?<span style="color:red;">*</span><br>
+    <select name="imslp" required>
+      <option value="">--Select--</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+    </select>
+  </label>
+  <input type="hidden" name="_gotcha" style="display:none">
+  <button type="submit">Submit</button>
+</form>
+
+<!-- Additional Forms -->
+<form class="simple-form" action="#" method="POST">
+  <input type="text" placeholder="Your name" required>
+  <input type="email" placeholder="Your email" required>
+  <button type="submit">Send</button>
+</form>
+
+<!-- Composition Image Grid -->
+<div class="compositions-grid">
+  <div class="composition-item">
+    <img class="composition-img" src="https://via.placeholder.com/180" alt="Example 1">
+  </div>
+  <div class="composition-item">
+    <img class="composition-img" src="https://via.placeholder.com/180" alt="Example 2">
+  </div>
+  <div class="composition-item">
+    <img class="composition-img" src="https://via.placeholder.com/180" alt="Example 3">
+  </div>
+</div>
+
+<!-- YouTube Video Grid -->
+<div class="video-grid">
+  <div class="video-item" onclick="openCompositionOverlay('https://www.youtube.com/embed/dQw4w9WgXcQ','Test Video 1')">
+    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+  </div>
+  <div class="video-item" onclick="openCompositionOverlay('https://www.youtube.com/embed/9bZkp7q19f0','Test Video 2')">
+    <iframe src="https://www.youtube.com/embed/9bZkp7q19f0"></iframe>
+  </div>
+  <div class="video-item" onclick="openCompositionOverlay('https://www.youtube.com/embed/tgbNymZ7vqY','Test Video 3')">
+    <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY"></iframe>
+  </div>
+</div>
+
+<!-- Overlay System -->
+<div id="composition-overlay" class="overlay">
+  <div class="overlay-content">
+    <span id="close-overlay" class="close-overlay">&times;</span>
+    <iframe id="overlay-video" src="" allowfullscreen></iframe>
+    <p id="overlay-description"></p>
+  </div>
+</div>
+
+<script>
+/* Mobile Navbar Toggle */
+const navToggle = document.getElementById("nav-toggle");
+const navLinks = document.getElementById("nav-links");
+navToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+/* Event Date Validation */
+(function() {
+  const eventDate = document.getElementById("eventDate");
+  const today = new Date();
+  today.setDate(today.getDate() + 30);
+  eventDate.min = today.toISOString().split("T")[0];
+  const blockedDates = ["2025-12-25","2025-11-27","2026-01-01","2025-07-04"];
+  eventDate.addEventListener("input", function() {
+    const chosenDate = new Date(this.value);
+    if(chosenDate.getDay() === 0 || chosenDate.getDay() === 6){
+      alert("Weekends are unavailable. Please pick a weekday.");
+      this.value = "";
+      return;
+    }
+    if(blockedDates.includes(this.value)){
+      alert("That date is unavailable (holiday). Please pick another.");
+      this.value = "";
+      return;
+    }
+  });
+})();
+
+/* Overlay System */
+document.addEventListener("DOMContentLoaded", () => {
+  const overlay = document.getElementById("composition-overlay");
+  const video = document.getElementById("overlay-video");
+  const description = document.getElementById("overlay-description");
+  const closeBtn = document.getElementById("close-overlay");
+
+  function openOverlay(videoUrl, text) {
+    video.src = videoUrl;
+    description.textContent = text;
+    overlay.classList.add("active");
+    document.body.classList.add("no-scroll");
+  }
+
+  function closeOverlay() {
+    overlay.classList.remove("active");
+    video.src = "";
+    document.body.classList.remove("no-scroll");
+  }
+
+  closeBtn.addEventListener("click", closeOverlay);
+  overlay.addEventListener("click", e => {
+    if(e.target === overlay) closeOverlay();
+  });
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape") closeOverlay();
+  });
+
+  window.openCompositionOverlay = openOverlay;
+});
+</script>
+
+
+
+<p style="font-family: 'Cinzel', serif; text-align:center; font-size:1.5rem; font-weight:700;">Trial Lesson Sign-Up<p>
+
+<form id="studentForm" class="event-form" action="#" method="POST">
+  
+  <label>
+    1. Student Name<span style="color:red;">*</span>:<br>
+    <input type="text" name="studentName" required>
+  </label>
+
+  <label>
+    2. Student Age<span style="color:red;">*</span>:<br>
+    <input type="text" name="studentAge" required>
+  </label>
+
+  <label>
+    3. Piano Lessons Before?<span style="color:red;">*</span>:<br>
+    <select name="lessonsBefore" required>
+      <option value="">--Select--</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+    </select>
+  </label>
+
+  <label>
+    4. If Yes, please explain<span style="color:red;">*</span>:<br>
+    <textarea name="lessonDetails" rows="3" required></textarea>
+  </label>
+
+  <label>
+    5. Time Availability<span style="color:red;">*</span>:<br>
+    <select name="timeAvailability" multiple required>
+      <option value="3-4 PM">3–4 PM</option>
+      <option value="4-5 PM">4–5 PM</option>
+      <option value="5-6 PM">5–6 PM</option>
+      <option value="6-7 PM">6–7 PM</option>
+      <option value="7-8 PM">7–8 PM</option>
+      <option value="8-9 PM">8–9 PM</option>
+    </select>
+  </label>
+
+  <label>
+    6. Day Availability<span style="color:red;">*</span>:<br>
+    <select name="dayAvailability" required>
+      <option value="">--Select--</option>
+      <option value="Monday">Monday</option>
+      <option value="Tuesday">Tuesday</option>
+      <option value="Thursday">Thursday</option>
+      <option value="Saturday">Saturday</option>
+    </select>
+  </label>
+
+  <label>
+    7. City<span style="color:red;">*</span>:<br>
+    <select name="city" required>
+      <option value="">--Select--</option>
+      <option value="South San Francisco">South San Francisco</option>
+      <option value="Daly City">Daly City</option>
+      <option value="Millbrae">Millbrae</option>
+      <option value="San Bruno">San Bruno</option>
+    </select>
+  </label>
+
+  <label>
+    8. What are you looking for in a teacher and in weekly lessons?<span style="color:red;">*</span>:<br>
+    <textarea name="lessonExpectations" rows="3" required></textarea>
+  </label>
+
+  <label>
+    9. Parent Name<span style="color:red;">*</span>:<br>
+    <input type="text" name="parentName" required>
+  </label>
+
+  <label>
+    10. Parent Email<span style="color:red;">*</span>:<br>
+    <input type="email" name="parentEmail" required>
+  </label>
+
+  <label>
+    11. Instrument at home for practice?<span style="color:red;">*</span>:<br>
+    <select name="instrumentHome" required>
+      <option value="">--Select--</option>
+      <option value="Grand Piano">Grand Piano</option>
+      <option value="Upright Piano">Upright Piano</option>
+      <option value="Electric Piano">Electric Piano</option>
+      <option value="No Piano">No Piano</option>
+    </select>
+  </label>
+
+  <label>
+    12. How did you hear about my studio?<span style="color:red;">*</span>:<br>
+    <input type="text" name="referral" required>
+  </label>
+
+  <label>
+    13. Best time to contact?<span style="color:red;">*</span>:<br>
+    <input type="text" name="bestContact" required>
+  </label>
+
+  <label>
+    14. Anything specific you’d like to let me know?<span style="color:red;">*</span>:<br>
+    <textarea name="notes" rows="3" required></textarea>
+  </label>
+
+  <!-- honeypot -->
+  <input type="hidden" name="_gotcha" style="display:none !important">
+
+  <button type="submit">Submit</button>
+</form>
+<p style="font-size:0.8rem; color:#555; margin-top:10px;text-align:center;">
+Your information is sent securely over HTTPS and used only to establish the scheduling of the trial lesson.
+</p>
+
+
+
+FULL ACCOMPANIMENT FORM
+<!--
+<p style="font-family: 'Cinzel', serif; text-align:center; font-size:1.5rem; font-weight:700;">Accompaniment Request Form<p>
+
+<form id="eventForm" class="event-form" action="https://formsubmit.co/mpetaia90@outlook.com" method="POST">
+
+    <label>
+      Full Name<span style="color:red;">*</span>:<br>
+      <input type="text" name="fullName" required>
+    </label>
+
+    <label>
+      Instrument<span style="color:red;">*</span>:<br>
+      <input type="text" name="instrument" required>
+    </label>
+
+    <label>
+      Email<span style="color:red;">*</span>:<br>
+      <input type="email" name="email" required>
+    </label>
+
+    <label>
+  Date of Event<span style="color:red;">*</span>:<br>
+  <input type="date" id="eventDate" name="eventDate" required>
+</label>
+
+    <label>
+      Address of Event<span style="color:red;">*</span>:<br>
+      <textarea name="eventAddress" rows="3" required></textarea>
+    </label>
+
+    <label>
+      Piano at Venue<span style="color:red;">*</span>:<br>
+      <select name="pianoVenue" required>
+        <option value="">--Select--</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+    </label>
+
+    <label>
+      Complete Repertoire<span style="color:red;">*</span>:<br>
+      <textarea name="repertoire" rows="3" required>Piece(s) - Composer</textarea>
+    </label>
+
+    <label>
+      Music available on IMSLP?<span style="color:red;">*</span><br>
+      <select name="imslp" required>
+        <option value="">--Select--</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+    </label>
+    
+    <label>
+      <input type="hidden" name="_gotcha" style="display:none">
+    </label>
+
+    <button type="submit">Submit</button>
+  </form>
+  
+  <p style="font-size:0.8rem; color:#555; margin-top:10px; text-align:center;">
+Your information is sent securely over HTTPS and used only to process your event request.
+</p>
+  
+<!-- script prevents user from selecting accompaniment date SOONER than one month from form submission -->
+<script>
+  (function() {
+    const eventDate = document.getElementById("eventDate");
+
+    // Step 1: calculate min date (today + 30 days)
+    const today = new Date();
+    today.setDate(today.getDate() + 30);
+    const minDate = today.toISOString().split("T")[0];
+    eventDate.min = minDate;
+
+    // Step 2: define blocked holiday dates (YYYY-MM-DD format)
+    const blockedDates = [
+      "2025-12-25", // Christmas
+      "2025-11-27", // Thanksgiving
+      "2026-01-01", // New Year's Day
+      "2025-07-04"  // Independence Day
+    ];
+
+    // Step 3: validation on change
+    eventDate.addEventListener("input", function () {
+      const chosenDate = new Date(this.value);
+
+      // Block weekends (0 = Sunday, 6 = Saturday)
+      if (chosenDate.getDay() === 0 || chosenDate.getDay() === 6) {
+        alert("Weekends are unavailable. Please pick a weekday.");
+        this.value = "";
+        return;
+      }
+
+      // Block holidays
+      if (blockedDates.includes(this.value)) {
+        alert("That date is unavailable (holiday). Please pick another.");
+        this.value = "";
+        return;
+      }
+    });
+  })();
+</script>
+-->
+<!--
+https://formsubmit.co/
+-->
+
+
+</body>
+</html>

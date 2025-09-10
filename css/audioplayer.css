@@ -1,0 +1,69 @@
+/* ==========================
+   Audio Player Styles Only
+========================== */
+.player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.download-btn {
+  text-decoration: none;
+  font-size: 18px;
+  color: #001F54;
+  background: #e6e6e6;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.download-btn:hover {
+  background: #ccc;
+}
+
+.play-btn {
+  background: #001F54;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.play-btn:hover {
+  background: #003080;
+}
+
+.progress {
+  flex: 1;
+  height: 6px;
+  background: #ddd;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: #001F54;
+}
+
+.time-display {
+  font-size: 14px;
+  color: #333;
+  min-width: 70px;
+  text-align: right;
+}
+
+audio {
+  display: none;
+}
